@@ -12,7 +12,7 @@ const CONFIG = {
     pdf: {
       id: "otpusti-pdf",
       name: "«Отпусти» PDF-версия",
-      price: 990,
+      price: 490,
       /* Оплата Lava.Top: PDF-версия */
       url: "https://app.lava.top/products/d0a444b6-ec53-4417-826b-59d496d91623",
       payUrl: "https://app.lava.top/products/d0a444b6-ec53-4417-826b-59d496d91623",
