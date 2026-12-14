@@ -1,14 +1,21 @@
 /* ============================================================
    СЕБЕЯ — логика чекаут-страниц
    ============================================================
-   1. Пользователь заполняет форму (почта/адрес попадают в базу ДО оплаты).
+   1. Пользователь заполняет форму (адрес/телефон/почта попадают
+      в таблицу ДО оплаты — на случай, если оплата не завершится).
    2. Данные уходят на Google Apps Script (Google-таблица + уведомление
       в Telegram) — код в файле «apps-script-receiver.gs».
-   3. Срабатывает цель Метрики form_submit_notebook / form_submit_pdf.
-   4. Редирект на оплату ЮKassa (ссылка берётся из CONFIG в main.js,
-      поле payUrl).
+   3. Срабатывает цель Метрики form_submit_* .
+   4. Редирект на оплату Lava.Top (payUrl из CONFIG в main.js).
    5. Нижняя кнопка «Оформить заказ» (data-submit-checkout) работает как
       форма: если поля пустые — возвращает наверх с красной подсветкой.
+
+   Типы форм (data-checkout):
+   - "notebook"  — старый чекаут печатной «Отпусти» (checkout-notebook.html)
+   - "pdf"       — старый чекаут PDF (checkout-pdf.html)
+   - "print"     — универсальный чекаут печати (checkout-print.html),
+                   продукт берётся из ?product= или data-product,
+                   конфиг — CONFIG.print в main.js
    ============================================================ */
 
 /* URL веб-приложения Apps Script (Google-таблица «Себея — заявки» +
@@ -29,8 +36,47 @@ document.addEventListener("DOMContentLoaded", () => {
   const form = document.querySelector("form[data-checkout]");
   if (!form) return;
 
-  const product = form.dataset.checkout; // "notebook" | "pdf"
-  const cfg = (typeof CONFIG !== "undefined" && CONFIG.products[product]) || null;
+  const formType = form.dataset.checkout; // "notebook" | "pdf" | "print"
+  let product = formType;                  // для целей Метрики и payload
+  let cfg = null;
+
+  /* ---------- Универсальный чекаут печати: подставляем продукт ---------- */
+  if (formType === "print") {
+    const key = form.dataset.product || new URLSearchParams(location.search).get("product");
+    if (typeof CONFIG === "undefined" || !CONFIG.print) {
+      throw new Error("checkout.js: не найден CONFIG.print — подключите js/main.js");
+    }
+    cfg = CONFIG.print[key];
+    if (!cfg) {
+      throw new Error("checkout.js: неизвестный продукт печати «" + key + "» — добавьте его в CONFIG.print (js/main.js)");
+    }
+    product = "print";
+
+    /* Подставляем данные продукта в разметку чекаута */
+    const set = (id, value) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = value;
+    };
+    const priceText = formatRub(cfg.price);
+    document.title = "Оформление заказа — " + cfg.title + " | Себея";
+    set("cp-title", cfg.title);
+    set("cp-price", priceText);
+    const btn = form.querySelector("button[type='submit']");
+    if (btn) btn.textContent = "Оформить заказ — " + priceText;
+    document.querySelectorAll("[data-print-price]").forEach((el) => { el.textContent = priceText; });
+    document.querySelectorAll("[data-print-title]").forEach((el) => { el.textContent = cfg.title; });
+    const cover = document.getElementById("cp-cover");
+    if (cover && cfg.cover) {
+      cover.src = cfg.cover;
+      cover.alt = "Обложка: " + cfg.title;
+    }
+    if (!cfg.payUrl) {
+      const warn = document.getElementById("cp-nowarning");
+      if (warn) warn.hidden = false;
+    }
+  } else {
+    cfg = (typeof CONFIG !== "undefined" && CONFIG.products[formType]) || null;
+  }
 
   /* ---------- Валидация: подсвечивает ошибки, возвращает первый пустой input ---------- */
   function validateForm() {
@@ -49,7 +95,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const email = val("email");
 
     mark("f-email", !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
-    if (product === "notebook") {
+    if (formType === "notebook" || formType === "print") {
       mark("f-name", val("name").length < 2);
       mark("f-phone", val("phone").replace(/\D/g, "").length < 10);
       mark("f-city", val("city").length < 2);
@@ -109,6 +155,18 @@ document.addEventListener("DOMContentLoaded", () => {
     /* Цель Метрики */
     try {
       if (typeof ym === "function") ym(METRIKA_ID, "reachGoal", "form_submit_" + product);
+    } catch (err) {}
+
+    /* Meta Pixel: InitiateCheckout с адресом — лид уже с контактом */
+    try {
+      if (typeof fbq === "function") {
+        fbq("track", "InitiateCheckout", {
+          content_name: cfg ? cfg.name : product,
+          content_type: "product",
+          value: cfg ? cfg.price : 0,
+          currency: "RUB",
+        });
+      }
     } catch (err) {}
 
     /* Переход к оплате */
