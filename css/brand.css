@@ -1,0 +1,290 @@
+/* ============================================================
+   СЕБЕЯ — стили бренд-сайта (3 тетради)
+   Мобильный приоритет: базовые стили = телефон,
+   планшет/десктоп — через @media (min-width: ...).
+   Загружается ПОСЛЕ style.css на страницах:
+   index.html, otpusti.html, vydoh.html, svoe-mesto.html,
+   checkout-print.html
+   ============================================================ */
+
+/* ---------- Общие ссылки «назад к тетрадям» ---------- */
+
+.back-to-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 14px 0 0;
+}
+.back-to-brand::before { content: "←"; }
+.back-to-brand:hover { color: var(--primary); }
+
+/* ---------- Hero бренда ---------- */
+
+.brand-hero {
+  padding: 44px 0 30px;
+  text-align: center;
+}
+.brand-hero .eyebrow {
+  display: inline-block;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+.brand-hero h1 {
+  font-size: 32px;
+  line-height: 1.2;
+  margin: 0 0 14px;
+}
+.brand-hero h1 em { color: var(--primary); font-style: normal; }
+.brand-hero .lead {
+  font-size: 17px;
+  max-width: 620px;
+  margin: 0 auto 18px;
+  color: var(--text);
+}
+.brand-hero .hero-note {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 12px;
+}
+.brand-hero .hero-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+.brand-hero .hero-actions .btn { width: 100%; max-width: 340px; }
+
+/* ---------- Карточки тетрадей ---------- */
+
+.brand-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+  margin-top: 26px;
+}
+
+.brand-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--white, #fff);
+  border: 1px solid var(--line, #e6e0d2);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(43, 42, 40, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.brand-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(43, 42, 40, 0.14);
+}
+
+/* Обложка-карточка: фото или типографика */
+.brand-card .card-cover {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  background: var(--bg); /* крем */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.brand-card .card-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Типографическая обложка (для тетрадей без фото) */
+.tp-cover {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 26px 24px;
+  text-align: center;
+}
+.tp-cover .tp-brand {
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #8A9484; /* шалфей */
+  margin-bottom: 10px;
+}
+.tp-cover .tp-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 34px;
+  line-height: 1.05;
+  color: #2B2A28; /* графит */
+  margin: 0 0 10px;
+}
+.tp-cover .tp-slogan {
+  font-size: 14px;
+  color: #2B2A28;
+  opacity: 0.8;
+  max-width: 300px;
+  margin: 0 auto;
+}
+.tp-cover .tp-meta {
+  margin-top: 14px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #C5623A; /* медь */
+  text-transform: uppercase;
+}
+
+/* Тело карточки */
+.brand-card .card-body {
+  padding: 18px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.brand-card h3 {
+  font-size: 21px;
+  margin: 0;
+}
+.brand-card .card-sub {
+  font-size: 14px;
+  color: var(--primary);
+  font-weight: bold;
+  margin: 0;
+}
+.brand-card .card-desc {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text);
+  margin: 0;
+  flex: 1;
+}
+.brand-card .card-meta {
+  font-size: 13px;
+  color: var(--muted);
+  border-top: 1px dashed var(--line, #e6e0d2);
+  padding-top: 10px;
+  margin-top: 4px;
+}
+
+/* Статус-бейдж */
+.badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border-radius: 999px;
+  padding: 5px 12px;
+  width: fit-content;
+}
+.badge-live { background: #C5623A; color: #fff; }        /* в продаже */
+.badge-soon { background: #EDF0E9; color: #6C7A66; border: 1px solid #C9D2C3; } /* скоро */
+.badge-wip { background: #F1EBDF; color: #9A7B4F; border: 1px solid #DCC9A8; }  /* в работе */
+
+/* ---------- Плашка «почему тетради» ---------- */
+
+.brand-points {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 22px;
+}
+.brand-point {
+  background: var(--white, #fff);
+  border: 1px solid var(--line, #e6e0d2);
+  border-radius: 16px;
+  padding: 16px 18px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.brand-point .icon {
+  font-size: 24px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.brand-point h3 { font-size: 17px; margin: 0 0 4px; }
+.brand-point p { font-size: 14px; margin: 0; color: var(--muted); line-height: 1.5; }
+
+/* ---------- Форма «Сообщить о выходе» ---------- */
+
+.notify-block {
+  background: var(--white, #fff);
+  border: 1px solid var(--line, #e6e0d2);
+  border-radius: 20px;
+  padding: 26px 20px;
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto;
+}
+.notify-block h2 { font-size: 22px; margin: 0 0 8px; }
+.notify-block p {
+  font-size: 15px;
+  color: var(--muted);
+  margin: 0 0 16px;
+  line-height: 1.55;
+}
+.notify-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.notify-form input {
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 16px;
+  padding: 14px 16px;
+  border: 2px solid var(--line, #e6e0d2);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  outline: none;
+}
+.notify-form input:focus { border-color: var(--primary); }
+.notify-form input.is-invalid { border-color: #d2543f; }
+.notify-form button { width: 100%; }
+.notify-form .notify-note {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 4px 0 0;
+  text-align: center;
+}
+
+/* ---------- Планшет ---------- */
+
+@media (min-width: 600px) {
+  .brand-hero { padding: 56px 0 36px; }
+  .brand-hero h1 { font-size: 40px; }
+  .brand-hero .hero-actions {
+    flex-direction: row;
+    justify-content: center;
+  }
+  .brand-hero .hero-actions .btn { width: auto; min-width: 220px; }
+  .notify-form {
+    flex-direction: row;
+  }
+  .notify-form input { flex: 1; }
+  .notify-form button { width: auto; white-space: nowrap; }
+}
+
+/* ---------- Десктоп ---------- */
+
+@media (min-width: 900px) {
+  .brand-hero { padding: 72px 0 44px; }
+  .brand-hero h1 { font-size: 48px; }
+  .brand-hero .lead { font-size: 19px; }
+  .brand-cards {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+  }
+  .brand-card .card-cover { aspect-ratio: 4 / 3.4; }
+  .brand-points { grid-template-columns: repeat(2, 1fr); }
+  .notify-block { padding: 34px 40px; }
+}
