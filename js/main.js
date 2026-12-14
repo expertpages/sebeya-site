@@ -12,6 +12,7 @@
 
 const CONFIG = {
   products: {
+    /* ---------- «Отпусти» ---------- */
     pdf: {
       id: "otpusti-pdf",
       name: "«Отпусти» PDF-версия",
@@ -28,6 +29,38 @@ const CONFIG = {
       url: "checkout-print.html?product=otpusti",
       payUrl: "https://app.lava.top/products/44dd7d06-3316-44d5-84ea-d45d9c98f136",
     },
+
+    /* ---------- «Выдох» ---------- */
+    "vydoh-pdf": {
+      id: "vydoh-pdf",
+      name: "«Выдох» PDF-версия",
+      price: 490,
+      url: "https://app.lava.top/products/59b7533f-2aa0-456c-990a-f8bae9be663a",
+      payUrl: "https://app.lava.top/products/59b7533f-2aa0-456c-990a-f8bae9be663a",
+    },
+    "vydoh-nb": {
+      id: "vydoh-print",
+      name: "«Выдох» печатная тетрадь",
+      price: 1990,
+      url: "checkout-print.html?product=vydoh",
+      payUrl: "https://app.lava.top/products/c02b3ae3-c832-4c97-a749-475b02accbaa",
+    },
+
+    /* ---------- «Своё место» ---------- */
+    "svoe-pdf": {
+      id: "svoe-pdf",
+      name: "«Своё место» PDF-версия",
+      price: 490,
+      url: "https://app.lava.top/products/25ee1af2-0ae5-4c64-adec-2f4292550eef",
+      payUrl: "https://app.lava.top/products/25ee1af2-0ae5-4c64-adec-2f4292550eef",
+    },
+    "svoe-nb": {
+      id: "svoe-print",
+      name: "«Своё место» печатная тетрадь",
+      price: 1990,
+      url: "checkout-print.html?product=svoe",
+      payUrl: "https://app.lava.top/products/f5b7b63c-1ef0-4e20-b95f-5b1cd4e0a078",
+    },
   },
 
   /* Чекаут печатных версий. Добавляй новые тетради сюда:
@@ -42,8 +75,22 @@ const CONFIG = {
       cover: "img/cover.jpg",
       payUrl: "https://app.lava.top/products/44dd7d06-3316-44d5-84ea-d45d9c98f136",
     },
-    /* vydoh:  { name: "«Выдох» печатная тетрадь", title: "Печатная тетрадь «Выдох»", price: 0, cover: "", payUrl: "" }, */
-    /* svoe:   { name: "«Своё место» печатная тетрадь", title: "Печатная тетрадь «Своё место»", price: 0, cover: "", payUrl: "" }, */
+    vydoh: {
+      id: "vydoh-print",
+      name: "«Выдох» печатная тетрадь",
+      title: "Печатная тетрадь «Выдох»",
+      price: 1990,
+      cover: "img/free-vydoh/vydoh-01.jpg",
+      payUrl: "https://app.lava.top/products/c02b3ae3-c832-4c97-a749-475b02accbaa",
+    },
+    svoe: {
+      id: "svoe-print",
+      name: "«Своё место» печатная тетрадь",
+      title: "Печатная тетрадь «Своё место»",
+      price: 1990,
+      cover: "img/free-svoe/svoe-01.jpg",
+      payUrl: "https://app.lava.top/products/f5b7b63c-1ef0-4e20-b95f-5b1cd4e0a078",
+    },
   },
 };
 
