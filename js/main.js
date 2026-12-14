@@ -1,10 +1,13 @@
 /* ============================================================
-   СЕБЕЯ — общая логика сайта
+   СЕБЕЯ — общая логика сайта (бренд-сайт, 3 тетради)
    ============================================================
-   ЭКСПЕРИМЕНТ (с 30.10.2026): кнопки «Купить» ведут напрямую
-   на оплату через Lava.Top, чекаут-страницы отключены.
-   Прежний путь (чекаут → ЮKassa) сохранён в папке
-   backup_checkout_2026-10-30/ — восстановление по её README.
+   Структура сайта (с 14.12.2026):
+   index.html         — главная бренда (3 тетради)
+   otpusti.html       — лендинг «Отпусти» (в продаже)
+   vydoh.html         — «Выдох» (скоро → сбор почт)
+   svoe-mesto.html    — «Своё место» (в работе → сбор почт)
+   checkout-print.html — чекаут печатных версий:
+                        адрес/телефон/почта ДО оплаты → Lava.Top
    ============================================================ */
 
 const CONFIG = {
@@ -21,10 +24,26 @@ const CONFIG = {
       id: "otpusti-print",
       name: "«Отпусти» печатная тетрадь",
       price: 1990,
-      /* Оплата Lava.Top: печатная тетрадь */
-      url: "https://app.lava.top/products/44dd7d06-3316-44d5-84ea-d45d9c98f136",
+      /* Печатная версия: СНАЧАЛА чекаут (адрес/телефон/почта), ПОТОМ оплата */
+      url: "checkout-print.html?product=otpusti",
       payUrl: "https://app.lava.top/products/44dd7d06-3316-44d5-84ea-d45d9c98f136",
     },
+  },
+
+  /* Чекаут печатных версий. Добавляй новые тетради сюда:
+     когда появятся продукты Lava и цены — просто добавь объект
+     (name, price, cover, payUrl) и печатная кнопка продукта начнёт работать. */
+  print: {
+    otpusti: {
+      id: "otpusti-print",
+      name: "«Отпусти» печатная тетрадь",
+      title: "Печатная тетрадь «Отпусти»",
+      price: 1990,
+      cover: "img/cover.jpg",
+      payUrl: "https://app.lava.top/products/44dd7d06-3316-44d5-84ea-d45d9c98f136",
+    },
+    /* vydoh:  { name: "«Выдох» печатная тетрадь", title: "Печатная тетрадь «Выдох»", price: 0, cover: "", payUrl: "" }, */
+    /* svoe:   { name: "«Своё место» печатная тетрадь", title: "Печатная тетрадь «Своё место»", price: 0, cover: "", payUrl: "" }, */
   },
 };
 
@@ -169,6 +188,74 @@ document.addEventListener("DOMContentLoaded", () => {
         } catch (err) { /* пиксель недоступен — не мешаем покупке */ }
       }
       reachGoalAndGo("buy_" + btn.dataset.buy, url.replace(/\{SUM\}/g, String(product.price)));
+    });
+  });
+});
+
+/* ---------- Формы «Сообщить о выходе» (тетради в работе) ----------
+   form[data-notify="vydoh" | "svoe"] — одно поле email.
+   Уходит в ту же таблицу заявок (Форма = notify) + уведомление в TG. */
+
+const NOTIFY_ENDPOINT = "https://script.google.com/macros/s/AKfycbx8DTR5Wq1RLVYtgNW1bALi2l9UI3kBXE8LTi9PS-8GSLQQifTlkkSFOnWEgnscAQCm/exec";
+
+const NOTIFY_PRODUCT_NAMES = {
+  vydoh: "«Выдох» (уведомление о выходе)",
+  svoe: "«Своё место» (уведомление о выходе)",
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("form[data-notify]").forEach((form) => {
+    const productKey = form.dataset.notify;
+    const productTitle = NOTIFY_PRODUCT_NAMES[productKey] || productKey;
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const emailInput = form.querySelector('input[type="email"]');
+      const email = (emailInput.value || "").trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        emailInput.classList.add("is-invalid");
+        emailInput.focus();
+        showToast("Подскажи почту — например, name@mail.ru");
+        return;
+      }
+      emailInput.classList.remove("is-invalid");
+
+      const payload = {
+        form: "notify",
+        product_name: productTitle,
+        price: "",
+        email: email,
+        comment: "Хочу узнать о выходе тетради",
+        page: location.href,
+        referrer: document.referrer || "прямой заход",
+        date: new Date().toISOString(),
+      };
+
+      try {
+        fetch(NOTIFY_ENDPOINT, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams(payload),
+        }).catch(() => {});
+      } catch (err) { /* почта важнее таблицы */ }
+
+      /* Цели: Метрика + Meta Pixel (Lead) */
+      try {
+        if (typeof ym === "function") ym(METRIKA_ID, "reachGoal", "notify_" + productKey);
+      } catch (err) {}
+      try {
+        if (typeof fbq === "function") fbq("track", "Lead", { content_name: productTitle });
+      } catch (err) {}
+
+      const btn = form.querySelector("button[type='submit']");
+      if (btn) {
+        btn.dataset.label = btn.textContent;
+        btn.textContent = "Готово! Мы напишем первыми 🌿";
+        btn.disabled = true;
+      }
+      showToast("Спасибо! Напишем на почту, как только тетрадь выйдет");
+      emailInput.value = "";
     });
   });
 });
