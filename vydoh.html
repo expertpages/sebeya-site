@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>«Выдох» — тетрадь заботы о себе, 30 дней | Себея</title>
-  <meta name="description" content="«Выдох» — тетрадь самопомощи для тех, кто живёт «на автомате»: 30 дней, 6 частей, 14 практик. Усталость, потеря опоры, «всё нормально, но не живу». Выйдет скоро — оставь почту.">
+  <title>«Выдох» — тетрадь заботы о себе: 30 дней | Себея</title>
+  <meta name="description" content="«Выдох» — тетрадь самопомощи для тех, кто живёт «на автомате»: 30 дней, 6 частей, 14 практик. Усталость, потеря опоры, «всё нормально, но не живу». PDF за 490 ₽ или печатная за 1 990 ₽.">
   <link rel="stylesheet" href="css/style.css?v=17">
   <link rel="stylesheet" href="css/brand.css?v=1">
   <link rel="icon" type="image/svg+xml" href="img/logo.svg">
@@ -55,7 +55,7 @@
         <a href="kontakty.html">Контакты</a>
       </nav>
       <button class="nav-toggle" id="navToggle" aria-label="Меню" aria-expanded="false">☰</button>
-      <a class="header-cta" href="#notify">Узнать о выходе</a>
+      <a class="header-cta" href="#price">Выбрать формат</a>
     </div>
   </header>
 
@@ -66,12 +66,12 @@
     </div>
     <div class="container hero-grid">
       <div>
-        <span class="eyebrow">Тетрадь самопомощи · выходит скоро</span>
+        <span class="eyebrow">Авторский путеводитель заботы о себе</span>
         <h1>«Выдох» — 30 дней, чтобы <em>вернуться к себе</em></h1>
         <p class="lead">После трудного периода — к себе. Если всё выглядит «нормально», а внутри — усталость, напряжение и жизнь на автомате, «Выдох» — место, где можно остановиться и услышать себя. Без требования немедленно что-то исправить.</p>
         <div class="hero-actions">
-          <a href="#notify" class="btn btn-primary">Сообщить мне о выходе</a>
-          <a href="otpusti.html" class="btn btn-ghost">А «Отпусти» уже в продаже</a>
+          <a href="#" class="btn btn-primary" data-buy="vydoh-nb">Печатная тетрадь — 1 990 ₽</a>
+          <a href="#" class="btn btn-ghost" data-buy="vydoh-pdf">PDF-версия — 490 ₽</a>
         </div>
         <p class="hero-note">30 дней · 6 частей · 14 практик · 15–20 минут в день</p>
       </div>
@@ -212,20 +212,48 @@
     </div>
   </section>
 
-  <!-- Уведомление о выходе -->
-  <section class="section" id="notify">
+  <!-- Цены -->
+  <section class="section" id="price">
     <div class="container">
-      <div class="notify-block">
-        <h2>«Выдох» скоро выйдет</h2>
-        <p>Тетрадь уже в производстве — совсем скоро она появится в продаже. Оставь почту, и мы напишем тебе первыми.</p>
-        <form class="notify-form" data-notify="vydoh" novalidate>
-          <input type="email" name="email" placeholder="Твоя почта — например, name@mail.ru" autocomplete="email" required>
-          <button type="submit" class="btn btn-primary">Сообщить о выходе</button>
-          <p class="notify-note">Никакого спама — только одно письмо о выходе тетради 🌿</p>
-        </form>
+      <h2 class="section-title">Выбери свой формат</h2>
+      <p class="section-sub">Один и тот же путеводитель — в удобном для тебя виде</p>
+      <div class="plan-cards">
+        <div class="plan">
+          <div class="plan-name">Печатная тетрадь</div>
+          <div class="plan-price">1 990 ₽</div>
+          <div class="plan-save">Доставка по всей России · отправка за 1–2 дня</div>
+          <ul>
+            <li>Путеводитель формата А5 — приятно держать в руках</li>
+            <li>30 дней пути: 6 частей и 14 практик</li>
+            <li>Отправляем СДЭК или Почтой России</li>
+          </ul>
+          <a href="#" class="btn btn-primary" data-buy="vydoh-nb">Купить печатную тетрадь</a>
+        </div>
+        <div class="plan">
+          <div class="plan-name">PDF-версия</div>
+          <div class="plan-price">490 ₽</div>
+          <div class="plan-save">Файл для скачивания сразу после оплаты</div>
+          <ul>
+            <li>Полная программа — те же 6 частей и все страницы</li>
+            <li>Заполняй с телефона, планшета или распечатай</li>
+            <li>Маршрут на 30 дней — начни в любой день</li>
+            <li>Доступ навсегда: скачай и возвращайся когда захочешь</li>
+          </ul>
+          <a href="#" class="btn btn-ghost" data-buy="vydoh-pdf">Купить PDF-версию</a>
+        </div>
       </div>
     </div>
   </section>
+
+  <!-- Финальный CTA -->
+  <div class="final-cta">
+    <h2>Хочешь выдохнуть?</h2>
+    <p>«Выдох» бережно вернёт тебя к себе — шаг за шагом, 15–20 минут в день.</p>
+    <div class="final-cta-actions">
+      <a href="#" class="btn" data-buy="vydoh-nb">Печатная тетрадь — 1 990 ₽</a>
+      <a href="#" class="btn btn-ghost" data-buy="vydoh-pdf">PDF-версия — 490 ₽</a>
+    </div>
+  </div>
 
   <!-- Подвал -->
   <footer class="site-footer">
